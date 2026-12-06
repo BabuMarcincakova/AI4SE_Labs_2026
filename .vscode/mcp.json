@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "local-add": {
+      "type": "stdio",
+      "command": "C:\\Users\\barbo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": [
+        "C:\\Users\\barbo\\private\\babu\\skola\\_oktava\\VS\\UK\\26-27\\sw_ai\\AI4SE_Labs_2026\\mcp\\server.py"
+      ]
+    }
+  }
+}
