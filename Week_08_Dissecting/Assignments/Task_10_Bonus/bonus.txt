@@ -1,0 +1,7 @@
+## My typical LLM workflow
+
+Outside school and work, I use LLMs occasionally, mainly through AI features in a browser and for image correction or generating schemes.
+When I use browser AI to research a question, I follow its sources to the relevant websites and use them to find and check the specific information I need.
+For projects, I write a prompt using one engine and paste it into a coding assistant; I do not explicitly ask it to spawn subagents. If I encounter an unfamiliar command, I ask follow-up questions and/or look it up online.
+
+Figure of my usual workflow is in file my_workflow.png.
