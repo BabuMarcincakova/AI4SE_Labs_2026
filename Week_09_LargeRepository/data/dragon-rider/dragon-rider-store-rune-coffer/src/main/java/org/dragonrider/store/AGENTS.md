@@ -1,0 +1,5 @@
+﻿# dragon-rider-store-rune-coffer\src\main\java\org\dragonrider\store
+
+Java production package `org.dragonrider.store` contains `package-info.java`, `PropertyStoreRuneCoffer.java`, `RelicVaultRuneCoffer.java`. Keep classes in this package aligned with its current namespace and neighboring naming/API patterns.
+When changing runtime behavior, update or add coverage in the matching package under `src/test/java`.
+

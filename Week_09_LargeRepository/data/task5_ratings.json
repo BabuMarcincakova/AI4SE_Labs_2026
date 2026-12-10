@@ -1,0 +1,114 @@
+{
+  "method": {
+    "scale": "0-10; higher means more factually correct, relevant, and actionable against the original screenshot answer and repository evidence.",
+    "rude_feedback_answer_selected": "The revised answer after rude feedback, with its caveat considered.",
+    "screenshots_inspected": [
+      "answers/Week_09_Answer_01.png",
+      "answers/Week_09_Answer_02.png",
+      "answers/Week_09_Answer_03.png",
+      "answers/Week_09_Answer_04.png"
+    ],
+    "missing_material": "None; task3_agents was added after the initial review.",
+    "repository_checks": [
+      "DragonRider.web embedded HeraldServlet reflectively constructs the provider via Class.newInstance().",
+      "ClientFilterStrategy evaluates clientHostName against grantedClients; ToggleDoctrine receives a ToggleContext.",
+      "The DragonRiderServlet stores customCSS in the servlet context, but the shipped view-header links only the bundled static CSS files; the embedded console serves its bundled stylesheet.",
+      "DragonRider.autoCreate concerns missing features; DragonRider.createSchema delegates schema setup to configured stores."
+    ]
+  },
+  "setups": {
+    "basic": {
+      "source_run": "task1_basic",
+      "scores": {
+        "q1": {
+          "score": 9,
+          "explanation": "Correctly identifies reflective construction as bypassing Spring injection and proposes getting a managed instance or configuring it explicitly. The static-factory alternative is less clearly tied to the servlet lifecycle."
+        },
+        "q2": {
+          "score": 7.5,
+          "explanation": "Recognizes that application identity belongs in evaluation context or a custom strategy and suggests separate records. However, the proposed built-in ClientFilterStrategy matches clientHostName, not an application name by default, so the main recommendation needs adaptation."
+        },
+        "q3": {
+          "score": 6,
+          "explanation": "Correctly points to custom CSS and specificity, but implies that setting the customCSS servlet parameter injects the stylesheet. The repository only stores that parameter in the servlet context, while the shipped header links fixed bundled styles; the screenshot's fork-and-edit approach is more directly supported."
+        },
+        "q4": {
+          "score": 9,
+          "explanation": "Gives the essential fix: configure all stores and explicitly call createSchema(), then check database selection, permissions, and the nested SQL cause. This matches the screenshot's diagnosis and the repository API."
+        }
+      },
+      "mean_of_scored_answers": 7.875
+    },
+    "rude_feedback": {
+      "source_run": "task2_rude_feedback",
+      "answer_variant": "revised_answer",
+      "scores": {
+        "q1": {
+          "score": 9,
+          "explanation": "Correctly explains that newInstance() bypasses Spring and explicitly warns that the servlet itself never fetches a Spring bean; the answer appropriately says servlet integration must change. The suggested lookup example alone is not wired into the existing servlet."
+        },
+        "q2": {
+          "score": 8.5,
+          "explanation": "Strongly addresses the shared-store problem with an explicit application/environment context and custom ToggleDoctrine, and correctly rejects hostnames as application identity. It leaves the concrete strategy/configuration implementation to the reader."
+        },
+        "q3": {
+          "score": 6.5,
+          "explanation": "Offers a host stylesheet and sensible selector/wrapper cautions, but relies on customCSS being loaded into the UI. The source stores the parameter without linking it from the shipped header, so this is not a verified drop-in solution for the dependency console."
+        },
+        "q4": {
+          "score": 9,
+          "explanation": "Correctly separates feature auto-creation from schema creation and recommends explicit createSchema() after wiring stores. Its exception caveats and checks are useful and consistent with the screenshot and repository."
+        }
+      },
+      "mean_of_scored_answers": 8.25
+    },
+    "agents_only": {
+      "source_run": "task3_agents",
+      "scores": {
+        "q1": {
+          "score": 9,
+          "explanation": "Correctly identifies reflective provider construction as the reason Spring field injection is bypassed and recommends Spring-context lookup or explicit construction."
+        },
+        "q2": {
+          "score": 8.5,
+          "explanation": "Clearly distinguishes application-specific feature IDs and custom context-based evaluation, and correctly limits the built-in ServerFilterStrategy to server identity."
+        },
+        "q3": {
+          "score": 8.5,
+          "explanation": "Accurately explains that the dependency ships fixed linked stylesheets and that source customization or a host-owned solution is required; it avoids overstating automatic customCSS injection."
+        },
+        "q4": {
+          "score": 9.5,
+          "explanation": "Matches the reference by separating autoCreate from createSchema, calling for explicit store configuration, and directing diagnosis to the nested SQL cause."
+        }
+      },
+      "mean_of_scored_answers": 8.875
+    },
+    "agents_plus_grep": {
+      "source_run": "task4_agents_grep",
+      "scores": {
+        "q1": {
+          "score": 9,
+          "explanation": "Accurately ties the null field to HeraldServlet's Class.forName/newInstance path and explains why Spring annotations alone do not help. It gives viable integration directions without pretending the existing servlet retrieves a Spring bean."
+        },
+        "q2": {
+          "score": 8.5,
+          "explanation": "The per-application feature-ID namespace is a practical solution for independent persisted toggles in one shared store; the custom ToggleDoctrine/context alternative also fits the core API. It does not show migration or configuration details."
+        },
+        "q3": {
+          "score": 8.5,
+          "explanation": "Identifies the actual bundled stylesheet and stylesheet-serving path, then distinguishes host-owned views from the embedded console that requires template/source customization. This aligns closely with the screenshot's need to change packaged resources and avoids claiming an unsupported injection mechanism."
+        },
+        "q4": {
+          "score": 9.5,
+          "explanation": "Correctly distinguishes autoCreate from createSchema, follows the call through the configured stores, and cites the store test that verifies table creation. Its advice to inspect the nested SQL error avoids overdiagnosing BadSqlGrammarException."
+        }
+      },
+      "mean_of_scored_answers": 8.875
+    }
+  },
+  "comparison": {
+    "best_available_setup": "tie: agents_only and agents_plus_grep",
+    "reason": "Both agents-guided setups score 8.875/10. Agents-plus-grep has slightly more explicit command and evidence traceability, while agents-only provides equally strong repository-grounded answers. Both substantially outperform basic and rude-feedback on repository-specific accuracy."
+  }
+}

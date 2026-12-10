@@ -1,0 +1,7 @@
+﻿# dragon-rider-store-storm-forge
+
+Maven module `dragon-rider-store-storm-forge`. Its production packages include `org.dragonrider.stormforge`, `org.dragonrider.stormforge.store`; representative types include `CacheManagerStormForge`, `PropertyStoreStormForge`, `RelicVaultStormForge`. Keep new code within these package boundaries and preserve this module's contracts with sibling modules.
+Use the reactor-level command `mvn -pl dragon-rider-store-storm-forge -am test`; the parent POM manages Java 8 compilation and shared dependency versions.
+Tests live under `src/test/java`; update the matching module tests when behavior changes.
+Child directories: `src`.
+
